@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170d19">
+<title>A Little Surprise for Eman 💗</title>
+<style>
+:root{--pink:#ff8fbd;--pink2:#ffd1e3;--ink:#170d19;--panel:#261727;--muted:#d7bfd0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;color:#fff6fb;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at top,#63324f 0,#281526 38%,#100b13 78%);overflow-x:hidden}
+body:before,body:after{content:"♡";position:fixed;color:#ff9fc8;opacity:.13;font-size:190px;pointer-events:none}
+body:before{top:-50px;left:-30px;transform:rotate(-20deg)}body:after{right:-35px;bottom:-80px;transform:rotate(18deg)}
+.card{width:min(100%,490px);position:relative;background:linear-gradient(155deg,rgba(61,35,57,.97),rgba(25,15,27,.98));border:1px solid #87516f;border-radius:28px;padding:clamp(22px,6vw,34px);box-shadow:0 24px 80px #0008;text-align:center}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--pink2);font-size:.7rem;font-weight:800}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.1rem,9vw,3.2rem);margin:12px 0 8px;color:#ffd8e8}
+.intro{color:var(--muted);line-height:1.6;margin:0 auto 24px;max-width:340px}
+.progress{height:5px;background:#55364d;border-radius:9px;overflow:hidden;margin:0 0 24px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff82b5,#ffe0ed);transition:width .35s}
+.question-no{font-size:.75rem;color:#f5a9cb;letter-spacing:.16em;font-weight:800}
+.question{font-family:Georgia,serif;font-size:clamp(1.45rem,6vw,2rem);line-height:1.35;margin:14px 0 24px}
+.key{width:94px;height:94px;border-radius:26px;border:1px solid #ffb7d4;background:linear-gradient(145deg,#ffb2d0,#e96da2);color:#351528;font-size:2.8rem;font-weight:900;box-shadow:0 10px 28px #e96da244;cursor:pointer;transition:transform .18s,filter .18s}
+.key:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.06)}
+.key:active{transform:scale(.96)}
+.hint{color:#cdb6c8;font-size:.83rem;margin:17px 0 0}
+.feedback{min-height:28px;color:#ffd0e3;font-size:.95rem;margin-top:14px}
+.hidden{display:none!important}
+.next{margin-top:12px;padding:13px 22px;border:0;border-radius:999px;background:#ffe0ed;color:#3a1930;font-weight:800;font-size:.95rem;cursor:pointer}
+.final-heart{font-size:3.6rem;animation:beat 1s infinite}
+.final-title{font-family:Georgia,serif;color:#ffd0e3;font-size:clamp(2rem,8vw,2.8rem);margin:8px 0}
+.final-message{line-height:1.75;color:#f7dce9;font-size:1.02rem}
+.signature{color:#ffacd0;font-weight:800;margin-top:20px}
+@keyframes beat{50%{transform:scale(1.16)}}
+.sparkle{font-size:1.3rem;letter-spacing:.35em;color:#ffb5d2;margin:14px 0}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card">
+  <section id="quiz">
+    <div class="eyebrow">A little game • just for you</div>
+    <h1>Hey, Eman! 💗</h1>
+    <p class="intro">I have a few tiny questions for you. Press the letter to unlock each one… and don't skip the last surprise. ✨</p>
+    <div class="progress"><span id="bar"></span></div>
+    <div class="question-no" id="number">QUESTION 1 OF 6</div>
+    <div class="question" id="question">Press A if you're happy with me? ❤️</div>
+    <button class="key" id="letter" aria-label="Press A">A</button>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <p class="hint" id="hint">Tap the letter or press A on your keyboard.</p>
+    <button class="next hidden" id="next">Next question →</button>
+  </section>
+  <section id="ending" class="hidden">
+    <div class="eyebrow">Mission complete</div>
+    <div class="final-heart">💖</div>
+    <div class="final-title">Happy Birthday, Eman!</div>
+    <div class="sparkle">✦ ✧ ✦</div>
+    <p class="final-message">You make ordinary days feel special just by being you. I hope your year is filled with peace, laughter, beautiful memories and everything your heart wishes for. May Allah always keep you happy and blessed. ❤️</p>
+    <div class="signature">You are loved more than words can say. 🌷</div>
+  </section>
+</main>
+<script>
+const items=[
+ ["A","Press A if you're happy with me? ❤️","That makes me happy too. You deserve all the happiness in the world. 💗"],
+ ["B","Press B if I make you smile every day? 😊","Your smile is one of my favourite things. ✨"],
+ ["C","Press C if you trust me with your heart? 🥹","I'll always do my best to make you feel loved and respected. 💞"],
+ ["D","Press D if you want me in your future? 💍","Here's to making more beautiful memories together. 🌙"],
+ ["E","Press E if I'm your favourite person? 😍","And you are one of the biggest blessings in my life. 🌸"],
+ ["F","Press F if you're ready for your birthday surprise? 🎁","One last little surprise is waiting for you… 💝"]
+];
+let index=0,unlocked=false;
+const q=document.getElementById("question"),letter=document.getElementById("letter"),number=document.getElementById("number"),feedback=document.getElementById("feedback"),hint=document.getElementById("hint"),next=document.getElementById("next"),bar=document.getElementById("bar");
+function render(){
+ const item=items[index];unlocked=false;
+ number.textContent=`QUESTION ${index+1} OF ${items.length}`;
+ q.textContent=item[1];letter.textContent=item[0];letter.setAttribute("aria-label",`Press ${item[0]}`);
+ feedback.textContent="";hint.textContent=`Tap ${item[0]} or press ${item[0]} on your keyboard.`;
+ next.classList.add("hidden");letter.classList.remove("hidden");
+ bar.style.width=`${index/items.length*100}%`;
+}
+function answer(){
+ if(unlocked)return;unlocked=true;
+ feedback.textContent=items[index][2];
+ hint.textContent="Letter unlocked! 💗";
+ letter.classList.add("hidden");next.classList.remove("hidden");
+ bar.style.width=`${(index+1)/items.length*100}%`;
+}
+letter.addEventListener("click",answer);
+document.addEventListener("keydown",e=>{if(e.key.toUpperCase()===items[index][0]&&!unlocked&&!document.getElementById("quiz").classList.contains("hidden"))answer()});
+next.addEventListener("click",()=>{
+ if(index<items.length-1){index++;render()}
+ else{document.getElementById("quiz").classList.add("hidden");document.getElementById("ending").classList.remove("hidden");bar.style.width="100%"}
+});
+render();
+</script>
+</body>
+</html>
